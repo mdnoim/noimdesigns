@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Close, Menu } from "./ui/icons";
@@ -61,18 +60,18 @@ export function Nav({
         }`}
       >
         <div className="flex items-center gap-4">
-          <Link href="/" className="text-2xl font-bold tracking-[-0.04em]" aria-label="Noim, home">
+          <a href="/" className="text-2xl font-bold tracking-[-0.04em]" aria-label="Noim, home">
             Noim<span className={solid ? "text-blue" : "text-yellow"}>.</span>
-          </Link>
+          </a>
           {backLink && (
-            <Link
+            <a
               href={backLink.href}
               className={`hidden rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors sm:inline-block ${
                 solid ? "bg-mist text-navy hover:bg-line" : "bg-white/15 text-white hover:bg-white/25"
               }`}
             >
               {backLink.label}
-            </Link>
+            </a>
           )}
         </div>
 
@@ -92,12 +91,12 @@ export function Nav({
             </a>
           ))}
           {pill && (
-            <Link
+            <a
               href={pill.href}
               className="ml-2 rounded-full bg-yellow px-4 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-navy transition-transform hover:-translate-y-0.5"
             >
               {pill.label}
-            </Link>
+            </a>
           )}
         </div>
 
@@ -149,14 +148,14 @@ export function Nav({
             </ul>
             <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-4">
               {pill && (
-                <Link href={pill.href} onClick={() => setOpen(false)} className="rounded-full bg-yellow px-5 py-3 font-mono text-xs uppercase tracking-[0.12em]">
+                <a href={pill.href} onClick={() => setOpen(false)} className="rounded-full bg-yellow px-5 py-3 font-mono text-xs uppercase tracking-[0.12em]">
                   {pill.label}
-                </Link>
+                </a>
               )}
               {backLink && (
-                <Link href={backLink.href} onClick={() => setOpen(false)} className="rounded-full bg-mist px-5 py-3 font-mono text-xs uppercase tracking-[0.12em]">
+                <a href={backLink.href} onClick={() => setOpen(false)} className="rounded-full bg-mist px-5 py-3 font-mono text-xs uppercase tracking-[0.12em]">
                   {backLink.label}
-                </Link>
+                </a>
               )}
               <a href={cta.href} {...ext(cta.href)} className="rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white">
                 {cta.label}

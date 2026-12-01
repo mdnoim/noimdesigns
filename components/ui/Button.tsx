@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "./icons";
 
 type Variant = "yellow" | "glass" | "blue" | "outline" | "dark" | "white";
@@ -54,8 +53,8 @@ export function Button({ href, children, variant = "yellow", arrow = false, icon
       </a>
     );
   return (
-    <Link href={href} className={cls} aria-label={ariaLabel}>
+    <a href={href} className={cls} aria-label={ariaLabel}>
       {inner}
-    </Link>
+    </a>
   );
 }

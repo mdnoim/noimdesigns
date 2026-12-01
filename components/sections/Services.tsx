@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SERVICES, SERVICES_COPY } from "@/content/services";
 import { WHATSAPP_URL } from "@/content/site";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -40,9 +39,9 @@ export function Services() {
             return (
               <Reveal as="li" key={s.title} delay={(i % 3) * 0.07}>
                 {s.href ? (
-                  <Link href={s.href} className={`${cls} ring-4 ring-yellow/0 hover:ring-yellow`} style={bg}>
+                  <a href={s.href} className={`${cls} ring-4 ring-yellow/0 hover:ring-yellow`} style={bg}>
                     {body}
-                  </Link>
+                  </a>
                 ) : (
                   <div className={cls} style={bg}>
                     {body}
