@@ -17,7 +17,7 @@ export type GalleryCategory = {
 };
 
 const pill = (active: boolean) =>
-  `shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
+  `shrink-0 rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition-all duration-300 ${
     active ? "bg-blue-ink text-white shadow-[0_10px_24px_-12px_rgb(0_112_204/0.9)]" : "bg-mist text-navy hover:bg-line"
   }`;
 const chip = (active: boolean) =>
@@ -51,7 +51,7 @@ export function WorkGallery({ categories }: { categories: GalleryCategory[] }) {
 
   return (
     <div>
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="group" aria-label="Work categories">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 lg:flex-nowrap" role="group" aria-label="Work categories">
         {categories.map((c) => (
           <button key={c.id} type="button" aria-pressed={c.id === catId} className={pill(c.id === catId)} onClick={() => selectCat(c.id)}>
             {c.label}

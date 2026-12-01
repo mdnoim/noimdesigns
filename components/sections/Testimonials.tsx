@@ -51,9 +51,9 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   const a = items.filter((_, i) => i % 2 === 0);
   const b = items.filter((_, i) => i % 2 === 1);
   return (
-    <section id="testimonials" aria-labelledby="testimonials-title" className="overflow-hidden bg-mist py-20 sm:py-28">
+    <section id="testimonials" aria-labelledby="testimonials-title" className="overflow-hidden bg-blue py-20 sm:py-28">
       <div className="px-4">
-        <SectionHeading id="testimonials-title" title={TESTIMONIALS_COPY.heading} subline={TESTIMONIALS_COPY.subline} />
+        <SectionHeading id="testimonials-title" title={TESTIMONIALS_COPY.heading} subline={TESTIMONIALS_COPY.subline} tone="light" />
       </div>
       <div className="mt-12 space-y-3">
         <Row items={a} offset={0} />

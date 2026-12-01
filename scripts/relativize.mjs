@@ -18,4 +18,13 @@ for (const f of walk(OUT)) {
 }
 // Some hosts reserve names starting with "_": move _next -> assets
 if (fs.existsSync(path.join(OUT, "_next"))) fs.renameSync(path.join(OUT, "_next"), path.join(OUT, "assets"));
+// Embed fonts into the CSS so hosts that block font files still show DM Sans / DM Mono / Caveat
+for (const f of walk(path.join(OUT, "assets"))) {
+  if (!f.endsWith(".css")) continue;
+  const css = fs.readFileSync(f, "utf8").replace(/url\(\.\.\/media\/([^)]+\.woff2)\)/g, (_, name) => {
+    const file = path.join(path.dirname(f), "..", "media", name);
+    return fs.existsSync(file) ? `url(data:font/woff2;base64,${fs.readFileSync(file).toString("base64")})` : _;
+  });
+  fs.writeFileSync(f, css);
+}
 console.log("relativized", OUT);

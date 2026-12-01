@@ -1,7 +1,6 @@
 import { listAssets } from "@/lib/assets";
 import { LINKEDIN_TEASER } from "@/content/site";
 import { ProfileFrame } from "../ProfileFrame";
-import { EyeSticker } from "../ui/EyeSticker";
 import { Button } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 
@@ -21,7 +20,6 @@ export function LinkedInTeaser() {
         </div>
         <div className="relative mx-auto w-full max-w-[500px]">
           <ProfileFrame banner={banner} headshot={headshot} className="rotate-[-3deg] transition-transform duration-700 hover:rotate-0" />
-          <EyeSticker className="absolute -right-3 -top-8 sm:-right-6" size={80} label="Get seen" />
         </div>
       </Reveal>
     </section>

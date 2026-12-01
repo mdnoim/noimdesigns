@@ -32,7 +32,7 @@ export function SectionHeading({
         {title}
       </h2>
       {subline && (
-        <p className={`mt-4 ${tone === "light" ? "text-xl font-bold text-white" : "text-lg text-muted"} ${center ? "mx-auto" : ""} max-w-xl text-pretty`}>
+        <p className={`mt-4 ${tone === "light" ? "text-[19px] font-bold text-white" : "text-lg text-muted"} ${center ? "mx-auto" : ""} ${tone === "light" ? "max-w-3xl" : "max-w-xl"} text-pretty`}>
           {subline}
         </p>
       )}

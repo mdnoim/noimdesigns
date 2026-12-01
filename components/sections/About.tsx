@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Sky, type CloudDef } from "../Sky";
-import { EyeSticker, Sparkle } from "../ui/EyeSticker";
+import { Sparkle } from "../ui/EyeSticker";
+import { fileExists } from "@/lib/assets";
 import { Button } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 import { ABOUT, BOOKING_URL } from "@/content/site";
@@ -23,24 +24,25 @@ function RotatingBadge({ text }: { text: string }) {
           <textPath href="#badge-circle">{text}</textPath>
         </text>
       </svg>
-      <EyeSticker size={56} label="Get seen" />
+      <Sparkle className="text-blue" size={40} />
     </div>
   );
 }
 
 export function About() {
+  const hasPhoto = fileExists("about/noim.png");
   return (
     <section id="about" aria-labelledby="about-title" className="mx-auto max-w-[1240px] px-4 py-20 sm:px-8 sm:py-28">
       <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal className="relative mx-auto w-full max-w-[440px]">
           <Sky clouds={archClouds} className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-[18px] shadow-lift">
-            <Image
+            {hasPhoto && <Image
               src="/about/noim.png"
               alt="Noim, graphic designer"
               fill
               sizes="(min-width:1024px) 440px, 90vw"
               className="object-contain object-bottom"
-            />
+            />}
           </Sky>
           <div className="absolute right-0 top-6 sm:-right-8 sm:top-10">
             <RotatingBadge text={ABOUT.badgeText} />
@@ -66,11 +68,11 @@ export function About() {
 
       <dl className="mt-16 grid grid-cols-2 gap-4 sm:mt-20 lg:grid-cols-4">
         {ABOUT.stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.06} className="rounded-[24px] bg-mist px-6 py-7">
+          <Reveal key={s.label} delay={i * 0.06} className="rounded-[24px] bg-blue-ink px-6 py-7">
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className="block text-4xl font-bold tracking-[-0.04em] text-blue-ink sm:text-5xl">{s.value}</span>
-              <span className="mt-2 block text-sm text-muted sm:text-base">{s.label}</span>
+              <span className="block text-4xl font-bold tracking-[-0.04em] text-white sm:text-5xl">{s.value}</span>
+              <span className="mt-2 block text-sm text-white sm:text-base">{s.label}</span>
             </dd>
           </Reveal>
         ))}

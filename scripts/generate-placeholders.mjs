@@ -168,13 +168,7 @@ for (const [i, n] of logoNames.entries()) {
   if (await write(path.join(PUB, `logos/placeholder-${pad2(i + 1)}.png`), svg, "png")) count++;
 }
 
-/* About photo (transparent cutout silhouette) */
-const personSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100">
-<path d="M450 140c95 0 160 78 160 180 0 80-40 150-100 175v30c120 20 250 90 290 200 25 70 30 200 30 375H70c0-175 5-305 30-375 40-110 170-180 290-200v-30c-60-25-100-95-100-175 0-102 65-180 160-180z" fill="${NAVY}"/>
-<text x="450" y="900" font-family="Inter" font-weight="700" font-size="56" fill="#fff" text-anchor="middle">Your photo here</text>
-<text x="450" y="960" font-family="DejaVu Sans Mono" font-size="28" fill="#fff" opacity=".8" text-anchor="middle">/public/about/noim.png</text></svg>`;
-if (await write(path.join(PUB, "about/noim.png"), personSvg, "png")) count++;
-
+/* About photo: none generated. Add your own cutout PNG at public/about/noim.png */
 fs.mkdirSync(path.join(PUB, "testimonials"), { recursive: true });
 if (!fs.existsSync(path.join(PUB, "testimonials/.gitkeep"))) fs.writeFileSync(path.join(PUB, "testimonials/.gitkeep"), "");
 

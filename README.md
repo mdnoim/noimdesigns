@@ -53,7 +53,7 @@ If a folder is empty, the site shows a friendly "Coming soon" card instead of br
 | `public/hero/floating/` | 8–12 images, ~600×750 (4:5). Wide images become wider cards. |
 | `public/hero/clouds.png` | *Optional.* A transparent clouds PNG (~2400×1200) replaces the code-drawn clouds. |
 | `public/logos/` | Client logos, transparent PNG/SVG, ~400×140 |
-| `public/about/noim.png` | Your cutout photo, transparent PNG, ~900×1100, subject at the bottom edge |
+| `public/about/noim.png` | (Not included yet: add it) Your cutout photo, transparent PNG, ~900×1100, subject at the bottom edge |
 | `public/work/social-media/<industry>/` | 1080×1350 or 1080×1080. Folders: `restaurant-food`, `real-estate`, `healthcare`, `travel-tourism`, `organic-brands`, `other-brands` |
 | `public/work/creative-design/` | Any size, ~1200px wide |
 | `public/work/menu-design/` | A4 ratio, ~1240×1754 |

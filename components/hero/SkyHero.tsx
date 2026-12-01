@@ -1,5 +1,5 @@
 import { Sky } from "../Sky";
-import { EyeSticker, Sparkle } from "../ui/EyeSticker";
+import { Sparkle } from "../ui/EyeSticker";
 import { FloatingArc } from "./FloatingArc";
 import type { Asset } from "@/lib/types";
 import { PROOF_LINE } from "@/content/site";
@@ -26,9 +26,8 @@ export function SkyHero({
   return (
     <section aria-labelledby="hero-title" className="p-2 sm:p-3">
       <Sky cloudsImage={cloudsImage} className="rounded-[26px] sm:rounded-[32px]">
-        <div className="relative mx-auto flex max-w-[1400px] flex-col items-center px-4 pb-10 pt-32 text-center sm:px-8 sm:pt-40 lg:pb-14">
+        <div className="relative mx-auto flex max-w-[1400px] flex-col items-center px-4 pb-10 pt-36 text-center sm:px-8 sm:pt-44 lg:pb-14">
           {/* stickers */}
-          <EyeSticker className="absolute right-[5%] top-[44%] hidden rotate-6 sm:block lg:right-[16%] lg:top-[40%]" size={78} label="Get seen" />
           <Sparkle className="absolute left-[10%] top-[30%] hidden text-white/80 sm:block" size={22} />
           <Sparkle className="absolute left-[16%] top-[46%] hidden text-yellow sm:block" size={14} />
 
@@ -58,7 +57,7 @@ export function SkyHero({
           </div>
           {note && <p className="mt-2 -rotate-2 font-hand text-2xl text-white lg:hidden">{note}</p>}
 
-          <p className="mt-6 rounded-full bg-navy/85 px-5 py-2 font-mono text-xs uppercase tracking-[0.16em] text-white backdrop-blur sm:text-[13px]">
+          <p className="mt-6 rounded-full bg-blue-ink px-5 py-2 font-mono text-xs uppercase tracking-[0.16em] text-white backdrop-blur sm:text-[13px]">
             {PROOF_LINE.map((p, i) => (
               <span key={p}>
                 {i > 0 && <span className="mx-2 opacity-60" aria-hidden>·</span>}

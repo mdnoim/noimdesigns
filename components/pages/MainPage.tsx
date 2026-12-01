@@ -24,7 +24,7 @@ export function MainPage() {
 
   return (
     <>
-      <Nav links={MAIN_NAV} pill={{ label: "LinkedIn", href: "/linkedin" }} cta={{ label: "DM me 👋", href: WHATSAPP_URL }} />
+      <Nav links={MAIN_NAV} pill={{ label: "LinkedIn Branding", href: "/linkedin" }} cta={{ label: "DM me 👋", href: WHATSAPP_URL }} />
       <main id="main">
         <SkyHero
           title={

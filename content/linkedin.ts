@@ -74,7 +74,7 @@ export const LI_PROCESS = {
   steps: [
     { title: `DM me "${LINKEDIN_KEYWORD}"`, text: "Send me your LinkedIn link and what you do." },
     { title: "Quick profile check", text: "I look at your profile and tell you honestly what's working and what's not." },
-    { title: "Design & write", text: "Banner, headshot, Featured section, and headline + About if your package includes it." },
+    { title: "Copy first, then design", text: "I write your profile copy first and send it to you for confirmation. Once you approve, I design your banner, headshot and Featured section." },
     { title: "Review & go live", text: "You give feedback, I adjust, and you upload everything with my simple guide." },
   ],
 };

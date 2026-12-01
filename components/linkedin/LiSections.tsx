@@ -5,7 +5,6 @@ import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
 import { PackageCard } from "../pricing/PackageCard";
 import { LiWorkTabs } from "./LiWorkTabs";
-import { EyeSticker } from "../ui/EyeSticker";
 
 export function LiWork() {
   const data = Object.fromEntries(LI_WORK.tabs.map((t) => [t.id, listAssets(`linkedin/${t.folder}`)]));
@@ -35,7 +34,7 @@ export function LiPackages() {
               </Reveal>
             ))}
           </div>
-          <p className="mx-auto mt-12 max-w-xl rounded-full bg-navy/85 px-6 py-3 text-center text-[15px] text-white max-sm:rounded-[20px]">
+          <p className="mx-auto mt-12 max-w-xl rounded-full bg-white px-6 py-3 text-center text-[15px] font-medium text-navy shadow-soft max-sm:rounded-[20px]">
             {LI_PACKAGES.note}
           </p>
         </div>
@@ -49,7 +48,6 @@ export function LiProcess() {
     <section id="process" aria-labelledby="li-process-title" className="mx-auto max-w-[1240px] px-4 py-20 sm:px-8 sm:py-28">
       <div className="relative">
         <SectionHeading id="li-process-title" title={LI_PROCESS.heading} />
-        <EyeSticker className="absolute right-[6%] top-0 hidden md:block" size={64} />
       </div>
       <ol className="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
         <span aria-hidden className="absolute left-[22px] top-2 h-[calc(100%-1rem)] w-[2px] bg-[repeating-linear-gradient(180deg,#008cff_0_6px,transparent_6px_14px)] md:left-[12%] md:right-[12%] md:top-[22px] md:h-[2px] md:w-auto md:bg-[repeating-linear-gradient(90deg,#008cff_0_6px,transparent_6px_14px)]" />

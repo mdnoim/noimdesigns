@@ -4,7 +4,7 @@ import { SocialIcon } from "./ui/icons";
 export function Footer({ links }: { links: { label: string; href: string }[] }) {
   return (
     <footer className="px-2 pb-2 sm:px-3 sm:pb-3">
-      <div className="mx-auto max-w-[1400px] rounded-[26px] bg-navy px-6 pb-8 pt-12 text-white sm:rounded-[32px] sm:px-12">
+      <div className="mx-auto max-w-[1400px] rounded-[26px] bg-blue-ink px-6 pb-8 pt-12 text-white sm:rounded-[32px] sm:px-12">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <a href="/" className="text-3xl font-bold tracking-[-0.04em]">
             Noim<span className="text-yellow">.</span>
@@ -13,7 +13,7 @@ export function Footer({ links }: { links: { label: string; href: string }[] }) 
             <ul className="flex flex-wrap gap-x-6 gap-y-3">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="font-mono text-xs uppercase tracking-[0.14em] text-white/80 transition-colors hover:text-yellow">
+                  <a href={l.href} className="font-mono text-xs uppercase tracking-[0.14em] text-white transition-colors hover:text-yellow">
                     {l.label}
                   </a>
                 </li>
@@ -28,7 +28,7 @@ export function Footer({ links }: { links: { label: string; href: string }[] }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="grid size-11 place-items-center rounded-full bg-white/10 transition-all hover:-translate-y-0.5 hover:bg-yellow hover:text-navy"
+                  className="grid size-11 place-items-center rounded-full bg-white/15 transition-all hover:-translate-y-0.5 hover:bg-yellow hover:text-navy"
                 >
                   <SocialIcon name={s.icon} className="size-[18px]" />
                 </a>
@@ -36,7 +36,7 @@ export function Footer({ links }: { links: { label: string; href: string }[] }) 
             ))}
           </ul>
         </div>
-        <p className="mt-12 border-t border-white/10 pt-6 text-sm text-white/70">{FOOTER_LINE}</p>
+        <p className="mt-12 border-t border-white/20 pt-6 text-sm text-white">{FOOTER_LINE}</p>
       </div>
     </footer>
   );

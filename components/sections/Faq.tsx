@@ -18,7 +18,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
         {items.map((f, i) => {
           const isOpen = open === i;
           return (
-            <li key={f.q} className={`rounded-[22px] transition-colors duration-300 ${isOpen ? "bg-mist" : "bg-white ring-1 ring-line"}`}>
+            <li key={f.q} className={`rounded-[22px] transition-colors duration-300 ${isOpen ? "bg-blue-ink text-white" : "bg-white ring-1 ring-line"}`}>
               <h3>
                 <button
                   type="button"
@@ -29,7 +29,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-lg font-semibold tracking-tight"
                 >
                   {f.q}
-                  <span className={`grid size-9 shrink-0 place-items-center rounded-full transition-all duration-300 ${isOpen ? "rotate-45 bg-blue-ink text-white" : "bg-mist text-navy"}`}>
+                  <span className={`grid size-9 shrink-0 place-items-center rounded-full transition-all duration-300 ${isOpen ? "rotate-45 bg-white text-blue-ink" : "bg-mist text-navy"}`}>
                     <Plus className="size-4" />
                   </span>
                 </button>
@@ -41,7 +41,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
                 className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
               >
                 <div className="overflow-hidden" inert={!isOpen}>
-                  <p className="px-6 pb-6 text-muted">{f.a}</p>
+                  <p className={`px-6 pb-6 ${isOpen ? "text-white" : "text-muted"}`}>{f.a}</p>
                 </div>
               </div>
             </li>

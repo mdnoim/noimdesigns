@@ -52,7 +52,7 @@ export function Nav({
   const ext = (h: string) => (/^https?:/.test(h) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-5 sm:px-5 sm:pt-7">
       <nav
         aria-label="Main"
         className={`mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 rounded-full px-4 transition-all duration-500 sm:px-6 ${

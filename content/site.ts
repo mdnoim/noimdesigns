@@ -39,7 +39,7 @@ export const PLACEHOLDERS = {
    *  Until set, Vercel's deployment URL is used automatically. */
   SITE_URL: "{{SITE_URL}}",
   /** Optional booking link (Calendly/Cal.com). If filled, it replaces BOOK_CALL_URL. */
-  BOOKING_LINK: "{{BOOKING_LINK}}",
+  BOOKING_LINK: "https://calendly.com/mdnoimuddin/30-min-design-discovery-call",
   /** About section copy is temporary: edit ABOUT.paragraphs below. */
   ABOUT_COPY: "{{ABOUT_COPY}}",
   /** Website Design service card text is temporary: edit content/services.ts. */
@@ -110,7 +110,7 @@ export const MAIN_HERO = {
   headlineLine2Before: "I make sure people ",
   highlight: "see it.",
   subline:
-    "I design social media posts, menus, flyers and brochures for restaurants, real estate brands and growing businesses in the USA, UK, UAE and Canada.",
+    "I design social media posts, menus, flyers and brochures, and I also design and build websites for restaurants, real estate brands and growing businesses in the USA, UK, UAE and Canada.",
   primary: "Book a call (I don't bite)",
   secondary: "See my work",
 };
