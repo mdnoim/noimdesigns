@@ -6,6 +6,8 @@ export function PackageCard({
   price,
   features,
   recommended,
+  badge,
+  badgeTone = "yellow",
   href,
   button,
 }: {
@@ -13,6 +15,10 @@ export function PackageCard({
   price: string;
   features: string[];
   recommended?: boolean;
+  /** custom badge text (e.g. "BEST SELLING"); defaults to RECOMMENDED when `recommended` */
+  badge?: string;
+  /** yellow = featured card with yellow ring; blue = secondary badge with blue ring */
+  badgeTone?: "yellow" | "blue";
   href: string;
   button: string;
 }) {
@@ -20,12 +26,20 @@ export function PackageCard({
   return (
     <article
       className={`relative flex h-full flex-col rounded-[26px] bg-white p-7 text-navy transition-transform duration-500 hover:-translate-y-1 sm:p-8 ${
-        recommended ? "shadow-[0_30px_60px_-24px_rgb(11_27_46/0.55)] ring-4 ring-yellow lg:-translate-y-3 lg:hover:-translate-y-4" : "shadow-lift"
+        recommended
+          ? "shadow-[0_30px_60px_-24px_rgb(11_27_46/0.55)] ring-4 ring-yellow lg:-translate-y-3 lg:hover:-translate-y-4"
+          : badge && badgeTone === "blue"
+            ? "shadow-lift ring-4 ring-blue-ink"
+            : "shadow-lift"
       }`}
     >
-      {recommended && (
-        <span className="absolute -top-3.5 right-6 rotate-2 rounded-full bg-yellow px-3.5 py-1 font-mono text-[11px] font-medium tracking-wider text-navy shadow-soft">
-          {RECOMMENDED_LABEL}
+      {(recommended || badge) && (
+        <span
+          className={`absolute -top-3.5 right-6 rotate-2 rounded-full px-3.5 py-1 font-mono text-[11px] font-medium tracking-wider shadow-soft ${
+            badgeTone === "blue" && !recommended ? "bg-blue-ink text-white" : "bg-yellow text-navy"
+          }`}
+        >
+          {badge ?? RECOMMENDED_LABEL}
         </span>
       )}
       <span className="self-start rounded-full bg-mist px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-blue-ink">{name}</span>

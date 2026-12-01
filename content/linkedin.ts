@@ -50,11 +50,14 @@ export const LI_PACKAGES = {
       name: "LinkedIn Brand Upgrade",
       price: "$100",
       recommended: true,
-      features: ["1 LinkedIn banner", "Profile headshot", "2 Featured section designs", "Unlimited revisions", "PNG & JPEG files", "3 days delivery"],
+      badge: "BEST SELLING",
+      features: ["1 LinkedIn banner", "Profile headshot", "2 Featured section designs", "Unlimited revisions", "PNG & JPEG files", "30 hours delivery"],
     },
     {
       name: "Complete LinkedIn Revamp",
       price: "$150",
+      badge: "RECOMMENDED",
+      badgeTone: "blue" as const,
       features: [
         "2 LinkedIn banners",
         "Profile headshot",
