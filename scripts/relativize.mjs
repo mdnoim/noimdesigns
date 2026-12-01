@@ -12,8 +12,8 @@ for (const f of walk(OUT)) {
   if (ext === ".css") s = s.replace(/\.\/_next\/static\/media\//g, "../media/").replace(/\/_next\/static\/media\//g, "../media/");
   if (ext !== ".css") s = s.replace(/(["'(\s\\])\/_next\//g, "$1./assets/");
   s = s.replace(new RegExp(`(["'(\\s])/(${folders.replace("linkedin/", "linkedin(?=/)")})(?=/)`, "g"), "$1./$2");
-  s = s.replace(/(href=|"href":)(\\?")\/linkedin\2/g, "$1$2./linkedin.html$2");
-  s = s.replace(/(href=|"href":)(\\?")\/\2/g, "$1$2./$2");
+  s = s.replace(/(href=|"href\\?":)(\\?")\/linkedin\2/g, "$1$2#/linkedin$2");
+  s = s.replace(/(href=|"href\\?":)(\\?")\/\2/g, "$1$2#/$2");
   if (s !== o) fs.writeFileSync(f, s);
 }
 // Some hosts reserve names starting with "_": move _next -> assets
