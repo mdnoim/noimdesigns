@@ -1,0 +1,30 @@
+import Image from "next/image";
+import type { Asset } from "@/lib/types";
+
+/** A mock LinkedIn profile: banner on top, round headshot overlapping, grey lines for name/headline. */
+export function ProfileFrame({ banner, headshot, className = "", sizes = "(min-width:1024px) 560px, 92vw" }: { banner?: Asset; headshot?: Asset; className?: string; sizes?: string }) {
+  return (
+    <div className={`overflow-hidden rounded-[20px] bg-white shadow-lift ring-1 ring-navy/5 ${className}`}>
+      <div className="relative aspect-[4/1] bg-gradient-to-r from-blue to-sky">
+        {banner && <Image src={banner.src} alt="" fill sizes={sizes} className="object-cover" />}
+      </div>
+      <div className="relative px-[5%] pb-[5%]">
+        <div className="relative -mt-[11%] aspect-square w-[24%] overflow-hidden rounded-full bg-line ring-4 ring-white">
+          {headshot ? (
+            <Image src={headshot.src} alt="" fill sizes="140px" className="object-cover" />
+          ) : (
+            <svg viewBox="0 0 40 40" className="size-full text-[#c5cfdb]" aria-hidden>
+              <circle cx="20" cy="15" r="7" fill="currentColor" />
+              <path d="M6 38c1-8 7-12 14-12s13 4 14 12" fill="currentColor" />
+            </svg>
+          )}
+        </div>
+        <div className="mt-3 space-y-2" aria-hidden>
+          <div className="h-3 w-2/5 rounded-full bg-[#d5dde7]" />
+          <div className="h-2.5 w-4/5 rounded-full bg-line" />
+          <div className="h-2.5 w-3/5 rounded-full bg-line" />
+        </div>
+      </div>
+    </div>
+  );
+}
