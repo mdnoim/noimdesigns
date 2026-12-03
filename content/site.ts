@@ -76,12 +76,15 @@ export const SOCIALS = [
 export const ABOUT = {
   label: "ABOUT ME",
   heading: "Hey, This is Noim 👋",
-  // Temporary copy: edit later.
   paragraphs: [
-    "I'm a graphic designer from Bangladesh. I've been designing since 2022, first through agency work, now directly with clients in the USA, UK, UAE and Canada.",
-    "So far I've worked with 240+ clients: restaurants, real estate brands, founders and growing businesses.",
-    "Before I open Illustrator, I ask one question: what should people notice first? Everything else follows that.",
-    "I work in Photoshop, Illustrator and Canva. Easy to talk to, quick to reply.",
+    "I didn't start designing for money. I started because I was passionate about it. My first paid project came in the middle of 2022, and I was happy just to get it.",
+    "Then I joined an agency and began working with restaurants, real estate, interior & hotel brands, and founders. That changed everything for me. I saw how much a menu, a brochure or a post can change the way people see a business.",
+  ],
+  highlightsLabel: "Where it stands today:",
+  highlights: [
+    "240+ brands served across the USA, UK, UAE, Canada & Australia",
+    "2800+ social media designs, 135+ menus and 90+ brochures designed",
+    "35+ restaurant brands and 28+ real estate brands",
   ],
   button: "Book a call (I don't bite)",
   badgeText: "GRAPHIC DESIGNER • 4+ YEARS • 240+ CLIENTS • ",

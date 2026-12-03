@@ -63,6 +63,17 @@ export function About() {
               <p key={p} className="text-pretty">{p}</p>
             ))}
           </div>
+          <p className="mt-6 font-semibold text-navy">{ABOUT.highlightsLabel}</p>
+          <ul className="mt-3 space-y-2.5 text-lg leading-snug text-muted">
+            {ABOUT.highlights.map((h) => (
+              <li key={h} className="flex gap-3">
+                <span aria-hidden className="mt-[3px] grid size-6 shrink-0 place-items-center rounded-full bg-yellow text-sm font-bold text-navy">
+                  →
+                </span>
+                <span className="text-pretty">{h}</span>
+              </li>
+            ))}
+          </ul>
           <div className="mt-8">
             <Button href={BOOKING_URL} variant="yellow" arrow>{ABOUT.button}</Button>
           </div>
