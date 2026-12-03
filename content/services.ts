@@ -1,7 +1,7 @@
 export const SERVICES_COPY = {
   heading: "What can I design for you?",
   subline: "Choose the design package that fits your project.",
-  customLine: "Need reels or motion design? Prices depend on the project.",
+  customLine: "Need reels, motion or any other custom design? Prices depend on the project.",
   customButton: "DM me 👋",
 };
 
