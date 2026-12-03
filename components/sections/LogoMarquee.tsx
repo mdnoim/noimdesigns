@@ -26,7 +26,7 @@ export function LogoMarquee() {
                   alt={i < logos.length ? name : ""}
                   width={Math.round((l.width / l.height) * h)}
                   height={h}
-                  className={`w-auto opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 ${
+                  className={`w-auto transition-transform duration-300 hover:scale-105 ${
                     badge ? "h-14 sm:h-[72px]" : "h-9 sm:h-11"
                   }`}
                 />
