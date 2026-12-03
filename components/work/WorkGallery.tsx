@@ -16,12 +16,17 @@ export type GalleryCategory = {
   industries?: { id: string; label: string; items: Asset[] }[];
 };
 
+// Phones: categories sit in a 2-column grid card (like the pricing tabs), an odd last one spans both columns.
+// From sm up: the original centred pill row.
 const pill = (active: boolean) =>
-  `shrink-0 rounded-full px-4 py-2.5 text-[13.5px] font-semibold transition-all duration-300 ${
-    active ? "bg-blue-ink text-white shadow-[0_10px_24px_-12px_rgb(0_112_204/0.9)]" : "bg-mist text-navy hover:bg-line"
+  `min-h-11 rounded-full px-2 py-2.5 text-[13px] font-semibold leading-tight transition-all duration-300 [&:last-child:nth-child(odd)]:col-span-2 sm:min-h-0 sm:shrink-0 sm:px-4 sm:text-[13.5px] ${
+    active
+      ? "bg-blue-ink text-white shadow-[0_10px_24px_-12px_rgb(0_112_204/0.9)]"
+      : "text-navy hover:bg-mist sm:bg-mist sm:hover:bg-line"
   }`;
+// Phones: industry chips in a 3-column grid so every filter is visible without swiping.
 const chip = (active: boolean) =>
-  `shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+  `flex min-h-10 items-center justify-center rounded-full border px-2 py-1.5 text-center font-mono text-[10.5px] uppercase leading-tight tracking-wider transition-colors sm:min-h-0 sm:shrink-0 sm:px-3.5 sm:text-[11px] ${
     active ? "border-navy bg-navy text-white" : "border-line bg-white text-navy hover:border-navy/40"
   }`;
 
@@ -51,7 +56,11 @@ export function WorkGallery({ categories }: { categories: GalleryCategory[] }) {
 
   return (
     <div>
-      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 lg:flex-nowrap" role="group" aria-label="Work categories">
+      <div
+        className="grid grid-cols-2 gap-1 rounded-[22px] bg-white p-1.5 shadow-lift ring-1 ring-navy/5 sm:flex sm:flex-wrap sm:justify-center sm:gap-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:pb-2 sm:shadow-none sm:ring-0 lg:flex-nowrap"
+        role="group"
+        aria-label="Work categories"
+      >
         {categories.map((c) => (
           <button key={c.id} type="button" aria-pressed={c.id === catId} className={pill(c.id === catId)} onClick={() => selectCat(c.id)}>
             {c.label}
@@ -67,7 +76,7 @@ export function WorkGallery({ categories }: { categories: GalleryCategory[] }) {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden"
           >
-            <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0" role="group" aria-label="Industry filter">
+            <div className="mt-4 grid grid-cols-3 gap-2 py-1 sm:mt-3 sm:flex sm:flex-wrap sm:justify-center" role="group" aria-label="Industry filter">
               {[{ id: "all", label: "All" }, ...cat.industries].map((i) => (
                 <button
                   key={i.id}
