@@ -50,7 +50,7 @@ export function Services() {
         </ul>
       </div>
 
-      <div id="pricing" className="relative mx-auto mt-16 max-w-[1400px] overflow-hidden rounded-[26px] bg-blue px-4 py-16 sm:rounded-[32px] sm:px-8 sm:py-20">
+      <div id="pricing" style={{ overflow: "clip" }} className="relative mx-auto mt-16 max-w-[1400px] overflow-hidden rounded-[26px] bg-blue px-4 py-16 sm:rounded-[32px] sm:px-8 sm:py-20">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-white/10" />
         <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 size-80 rounded-full bg-white/10" />
         <div className="relative mx-auto max-w-[1140px]">
