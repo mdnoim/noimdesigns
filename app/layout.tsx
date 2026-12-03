@@ -10,7 +10,7 @@ const caveat = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "-
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: META.main.title,
+  title: META.tabTitle,
   description: META.main.description,
   openGraph: { type: "website", title: META.main.title, description: META.main.description, siteName: "Noim Designs" },
   twitter: { card: "summary_large_image", title: META.main.title, description: META.main.description },

@@ -140,6 +140,8 @@ export const MAIN_CTA = {
 };
 
 export const META = {
+  /** browser tab title on every page */
+  tabTitle: "Noim Designs",
   main: {
     title: "Noim | Graphic Designer for Social Media, Menus & Brochures",
     description:

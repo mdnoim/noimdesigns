@@ -3,7 +3,7 @@ import { LinkedInPage } from "@/components/pages/LinkedInPage";
 import { META } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: META.linkedin.title,
+  title: META.tabTitle,
   description: META.linkedin.description,
   alternates: { canonical: "/linkedin" },
   openGraph: { title: META.linkedin.title, description: META.linkedin.description, url: "/linkedin" },
