@@ -5,8 +5,10 @@ import { Button } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 
 export function LinkedInTeaser() {
-  const banner = listAssets("linkedin/banners")[0];
-  const headshot = listAssets("linkedin/headshots")[0];
+  // Noim's own profile (public/linkedin/profile/banner.* + headshot.*); falls back to the gallery folders
+  const profile = listAssets("linkedin/profile");
+  const banner = profile.find((a) => a.name === "banner") ?? listAssets("linkedin/banners")[0];
+  const headshot = profile.find((a) => a.name === "headshot") ?? listAssets("linkedin/headshots")[0];
   return (
     <section aria-labelledby="li-teaser-title" className="px-4 py-8 sm:px-8">
       <Reveal className="mx-auto grid max-w-[1240px] items-center gap-12 overflow-hidden rounded-[28px] bg-[#e6f3ff] px-6 py-14 sm:px-12 lg:grid-cols-2 lg:px-16 lg:py-20">
@@ -19,7 +21,12 @@ export function LinkedInTeaser() {
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[500px]">
-          <ProfileFrame banner={banner} headshot={headshot} className="rotate-[-3deg] transition-transform duration-700 hover:rotate-0" />
+          <ProfileFrame
+            banner={banner}
+            headshot={headshot}
+            name={LINKEDIN_TEASER.profileName}
+            headline={LINKEDIN_TEASER.profileHeadline}
+            className="rotate-[-3deg] transition-transform duration-700 hover:rotate-0" />
         </div>
       </Reveal>
     </section>

@@ -1,8 +1,23 @@
 import Image from "next/image";
 import type { Asset } from "@/lib/types";
 
-/** A mock LinkedIn profile: banner on top, round headshot overlapping, grey lines for name/headline. */
-export function ProfileFrame({ banner, headshot, className = "", sizes = "(min-width:1024px) 560px, 92vw" }: { banner?: Asset; headshot?: Asset; className?: string; sizes?: string }) {
+/** A mock LinkedIn profile: banner on top, round headshot overlapping, name/headline (or grey lines). */
+export function ProfileFrame({
+  banner,
+  headshot,
+  name,
+  headline,
+  className = "",
+  sizes = "(min-width:1024px) 560px, 92vw",
+}: {
+  banner?: Asset;
+  headshot?: Asset;
+  /** real name + headline replace the grey placeholder lines */
+  name?: string;
+  headline?: string;
+  className?: string;
+  sizes?: string;
+}) {
   return (
     <div className={`overflow-hidden rounded-[20px] bg-white shadow-lift ring-1 ring-navy/5 ${className}`}>
       <div className="relative aspect-[4/1] bg-gradient-to-r from-blue to-sky">
@@ -19,11 +34,19 @@ export function ProfileFrame({ banner, headshot, className = "", sizes = "(min-w
             </svg>
           )}
         </div>
-        <div className="mt-3 space-y-2" aria-hidden>
-          <div className="h-3 w-2/5 rounded-full bg-[#d5dde7]" />
-          <div className="h-2.5 w-4/5 rounded-full bg-line" />
-          <div className="h-2.5 w-3/5 rounded-full bg-line" />
-        </div>
+        {name ? (
+          <div className="mt-3">
+            <p className="text-lg font-bold leading-tight text-navy sm:text-xl">{name}</p>
+            {headline && <p className="mt-1 text-sm text-muted sm:text-[15px]">{headline}</p>}
+            <div className="mt-3 h-2.5 w-3/5 rounded-full bg-line" aria-hidden />
+          </div>
+        ) : (
+          <div className="mt-3 space-y-2" aria-hidden>
+            <div className="h-3 w-2/5 rounded-full bg-[#d5dde7]" />
+            <div className="h-2.5 w-4/5 rounded-full bg-line" />
+            <div className="h-2.5 w-3/5 rounded-full bg-line" />
+          </div>
+        )}
       </div>
     </div>
   );
