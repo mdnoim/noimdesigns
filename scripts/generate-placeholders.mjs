@@ -158,8 +158,10 @@ for (let i = 1; i <= 3; i++) {
   if (await write(path.join(PUB, `linkedin/before-after/placeholder-${pad2(i)}-after.jpg`), afterSvg(i))) count++;
 }
 
-/* Logos (transparent PNG) */
-const logoNames = ["Kacchi Dine", "Urban Nest", "CarePoint", "Sky Tours", "GreenLeaf", "Brick & Co", "Spice Route", "Harbor Homes"];
+/* Logos (transparent PNG): skipped once real logos are in the folder */
+const logoDir = path.join(PUB, "logos");
+const hasRealLogos = fs.existsSync(logoDir) && fs.readdirSync(logoDir).some((f) => !f.startsWith(".") && !f.startsWith("placeholder-"));
+const logoNames = hasRealLogos ? [] : ["Kacchi Dine", "Urban Nest", "CarePoint", "Sky Tours", "GreenLeaf", "Brick & Co", "Spice Route", "Harbor Homes"];
 for (const [i, n] of logoNames.entries()) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="140">
   <rect x="10" y="30" width="80" height="80" rx="${i % 2 ? 40 : 20}" fill="${BLUE}"/>

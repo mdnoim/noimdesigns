@@ -13,12 +13,15 @@ export function LogoMarquee() {
       <div className="fade-x pause-on-hover overflow-hidden">
         <ul className="marquee-track flex w-max animate-marquee items-center gap-14 sm:gap-20" style={{ ["--marquee-duration" as string]: `${dur}s` }}>
           {row.map((l, i) => {
-            // Badge/emblem logos (roughly square) need more height than wide wordmarks to look the same size
-            const badge = l.width / l.height < 1.6;
-            const h = badge ? 72 : 44;
+            // Size by visual weight: square badges get more height than wide wordmarks so every logo looks
+            // about the same size (height ≈ 92 / √aspect, kept between 38 and 72px; 80% of that on mobile).
+            const h = Math.round(Math.min(72, Math.max(38, 92 / Math.sqrt(l.width / l.height))));
             const name = l.name.startsWith("placeholder-")
               ? l.name.replace(/^placeholder-/, "Client logo ")
-              : l.name.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+              : l.name
+                  .replace(/^\d+[-_ ]+/, "") // "05-flame-and-stack" -> "flame-and-stack" (numbers only set the order)
+                  .replace(/[-_]+/g, " ")
+                  .replace(/\b\w/g, (c) => c.toUpperCase());
             return (
               <li key={i} aria-hidden={i >= logos.length} className="shrink-0">
                 <Image
@@ -26,9 +29,8 @@ export function LogoMarquee() {
                   alt={i < logos.length ? name : ""}
                   width={Math.round((l.width / l.height) * h)}
                   height={h}
-                  className={`w-auto transition-transform duration-300 hover:scale-105 ${
-                    badge ? "h-14 sm:h-[72px]" : "h-9 sm:h-11"
-                  }`}
+                  style={{ ["--h" as string]: `${h}px` }}
+                  className="h-[calc(var(--h)*0.8)] w-auto transition-transform duration-300 hover:scale-105 sm:h-(--h)"
                 />
               </li>
             );
