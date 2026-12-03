@@ -2,7 +2,7 @@
 
 Two-page portfolio built with Next.js (App Router), TypeScript, Tailwind CSS v4 and Framer Motion.
 
-- `/`: main design portfolio (social media, menus, flyers & brochures, rollups, reels, websites)
+- `/`: main design portfolio (social media, menus, flyers & brochures, reels, websites)
 - `/linkedin`: landing page for LinkedIn profile branding clients
 
 ## Run it
@@ -59,7 +59,6 @@ If a folder is empty, the site shows a friendly "Coming soon" card instead of br
 | `public/work/creative-design/` | Any size, ~1200px wide |
 | `public/work/menu-design/` | A4 ratio, ~1240×1754 |
 | `public/work/flyer-brochure/` | A4 ratio, ~1240×1754 |
-| `public/work/rollup-banner/` | ~850×2000 |
 | `public/work/reels-motion/` | `.mp4` (H.264, ≤10 MB, 720×1280) + same-name `.jpg` poster |
 | `public/work/website-design/` | ~1600×1000 screenshots |
 | `public/linkedin/hero/` | Mix of banners, Featured cards and headshots for the arc |

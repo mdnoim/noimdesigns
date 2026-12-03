@@ -51,7 +51,6 @@ export const WORK_CATEGORIES: WorkCategory[] = [
     behance:
       "https://www.behance.net/gallery/251268555/Custom-Professional-Flyer-Designs-Print-Ready-Flyer",
   },
-  { id: "rollup-banner", label: "Rollup Banner Design", folder: "rollup-banner", tag: "Rollup", behance: BEHANCE_URL },
   { id: "reels-motion", label: "Reels & Motion Design", folder: "reels-motion", tag: "Motion", behance: BEHANCE_URL },
   { id: "website-design", label: "Website Design", folder: "website-design", tag: "Website", behance: BEHANCE_URL },
 ];

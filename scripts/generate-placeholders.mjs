@@ -102,7 +102,6 @@ const cats = [
   ["creative-design", "Creative Design", [[1080, 1350], [1080, 1080], [1200, 900]], 8],
   ["menu-design", "Menu Design", [[1240, 1754], [1240, 1754], [1754, 1240]], 8],
   ["flyer-brochure", "Flyer & Brochure", [[1240, 1754], [1754, 1240], [1240, 1754]], 8],
-  ["rollup-banner", "Rollup Banner", [[850, 2000], [850, 2000]], 4],
   ["website-design", "Website Design", [[1600, 1000], [1600, 1200]], 6],
 ];
 for (const [folder, name, sz, n] of cats) {
