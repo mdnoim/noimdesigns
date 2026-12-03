@@ -6,7 +6,7 @@ import { SectionHeading } from "../ui/SectionHeading";
 const TAG_STYLES = ["bg-blue-ink text-white", "bg-yellow text-navy", "bg-navy text-white"];
 
 function Card({ t, i, hidden }: { t: Testimonial; i: number; hidden?: boolean }) {
-  const initials = t.name.split(" ").map((w) => w[0]).join("").slice(0, 2);
+  const initials = t.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return (
     <li aria-hidden={hidden} className="w-[300px] shrink-0 sm:w-[360px]">
       <figure className="flex h-full flex-col rounded-[24px] bg-white p-6 shadow-soft ring-1 ring-navy/5">
