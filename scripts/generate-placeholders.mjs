@@ -60,8 +60,14 @@ async function write(file, svg, fmt = "jpg") {
 
 const pad2 = (n) => String(n).padStart(2, "0");
 let count = 0;
+/** true when a folder already holds real work (any file that is not a placeholder) */
+const hasReal = (dir) =>
+  fs.existsSync(dir) && fs.readdirSync(dir).some((f) => !f.startsWith(".") && !f.startsWith("placeholder-"));
 const make = async (rel, opts, fmt) => {
-  if (await write(path.join(PUB, rel), cardSvg(opts), fmt)) count++;
+  const file = path.join(PUB, rel);
+  // Gallery placeholders are only for empty folders; never mix them in with real designs
+  if (path.basename(file).startsWith("placeholder-") && hasReal(path.dirname(file))) return;
+  if (await write(file, cardSvg(opts), fmt)) count++;
 };
 
 /* Hero floating arc */
@@ -76,14 +82,13 @@ const sizes = [
   [1080, 1350],
   [1080, 1080],
 ];
-const social = ["restaurant-food", "real-estate", "healthcare", "travel-tourism", "organic-brands", "other-brands"];
+const social = ["restaurant-food", "real-estate", "healthcare", "travel-tourism", "carousel-design"];
 const socialNames = {
   "restaurant-food": "Restaurant & Food",
   "real-estate": "Real Estate",
   healthcare: "Healthcare",
   "travel-tourism": "Travel & Tourism",
-  "organic-brands": "Organic Brands",
-  "other-brands": "Other Brands",
+  "carousel-design": "Carousel Design",
 };
 for (const [si, s] of social.entries()) {
   for (let i = 1; i <= 4; i++) {
@@ -160,7 +165,7 @@ for (let i = 1; i <= 3; i++) {
 
 /* Logos (transparent PNG): skipped once real logos are in the folder */
 const logoDir = path.join(PUB, "logos");
-const hasRealLogos = fs.existsSync(logoDir) && fs.readdirSync(logoDir).some((f) => !f.startsWith(".") && !f.startsWith("placeholder-"));
+const hasRealLogos = hasReal(logoDir);
 const logoNames = hasRealLogos ? [] : ["Kacchi Dine", "Urban Nest", "CarePoint", "Sky Tours", "GreenLeaf", "Brick & Co", "Spice Route", "Harbor Homes"];
 for (const [i, n] of logoNames.entries()) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="140">

@@ -55,7 +55,7 @@ If a folder is empty, the site shows a friendly "Coming soon" card instead of br
 | `public/logos/` | Client logos, transparent PNG/SVG, ~400×140 |
 | `public/about/noim.webp` | Your cutout photo (transparent WebP or PNG named `noim.png`), shown as-is without a background shape |
 | `public/brand/logo-light.png` / `logo-dark.png` | Nav logo: white text version (over the blue hero) and navy text version (on the white scrolled bar) |
-| `public/work/social-media/<industry>/` | 1080×1350 or 1080×1080. Folders: `restaurant-food`, `real-estate`, `healthcare`, `travel-tourism`, `organic-brands`, `other-brands` |
+| `public/work/social-media/<industry>/` | 1080×1350 or 1080×1080. Folders: `restaurant-food`, `real-estate`, `healthcare`, `travel-tourism`, `carousel-design` |
 | `public/work/creative-design/` | Any size, ~1200px wide |
 | `public/work/menu-design/` | A4 ratio, ~1240×1754 |
 | `public/work/flyer-brochure/` | A4 ratio, ~1240×1754 |
