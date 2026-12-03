@@ -13,14 +13,13 @@ export const LI_BACK_LINK = "← Other designs";
 export const LI_DM = `DM me "${LINKEDIN_KEYWORD}" 👋`;
 
 export const LI_HERO = {
-  sticker: "For founders, coaches & professionals on LinkedIn",
+  sticker: "For founders, coaches & professionals on\u00a0LinkedIn",
   headlineLine1: "Good at what you do?",
   headlineLine2Before: "Your profile ",
   highlight: "should show it.",
   subline: "Stop looking like everyone else on LinkedIn.",
   primary: `DM me "${LINKEDIN_KEYWORD}" on LinkedIn`,
   secondary: "See profile makeovers",
-  note: "psst… recruiters and clients check this first 👀",
 };
 
 export const LI_WORK = {

@@ -35,8 +35,13 @@ export function LiWorkTabs({
 
   return (
     <div>
-      <div className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <div role="tablist" aria-label="LinkedIn work" className="mx-auto flex w-max gap-2">
+      {/* Phones: tabs sit in a 2-column card (like the main work filters), no sideways swiping */}
+      <div>
+        <div
+          role="tablist"
+          aria-label="LinkedIn work"
+          className="mx-auto grid max-w-md grid-cols-2 gap-1 rounded-[22px] bg-white p-1.5 shadow-lift ring-1 ring-navy/5 sm:flex sm:w-max sm:max-w-none sm:gap-2 sm:rounded-none sm:bg-transparent sm:p-0 sm:shadow-none sm:ring-0"
+        >
           {tabs.map((t, i) => (
             <button
               key={t.id}
@@ -53,8 +58,8 @@ export function LiWorkTabs({
                 setActive(t.id);
                 setOpen(null);
               }}
-              className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
-                active === t.id ? "bg-blue-ink text-white shadow-[0_10px_24px_-12px_rgb(0_112_204/0.9)]" : "bg-mist text-navy hover:bg-line"
+              className={`min-h-11 rounded-full px-3 py-2.5 text-[13px] font-semibold leading-tight transition-all [&:last-child:nth-child(odd)]:col-span-2 sm:min-h-0 sm:shrink-0 sm:px-5 sm:text-sm ${
+                active === t.id ? "bg-blue-ink text-white shadow-[0_10px_24px_-12px_rgb(0_112_204/0.9)]" : "text-navy hover:bg-mist sm:bg-mist sm:hover:bg-line"
               }`}
             >
               {t.label}
@@ -73,7 +78,7 @@ export function LiWorkTabs({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="mt-10"
+          className="mt-8 sm:mt-10"
         >
           {active === "before-after" ? (
             pairs.length ? (
@@ -88,24 +93,28 @@ export function LiWorkTabs({
           ) : items.length === 0 ? (
             <EmptyFolder folder={`linkedin/${tab.folder}`} />
           ) : active === "banners" ? (
-            <ul className="grid gap-6 md:grid-cols-2">
+            <ul className="grid gap-3 md:grid-cols-2 md:gap-6">
               {items.map((a, i) => (
                 <li key={a.src}>
+                  {/* Phones: just the banner strip, so the list stays short */}
+                  <div className="md:hidden">
+                    <GalleryCard asset={a} sizes="100vw" label={`Open banner ${i + 1}`} onOpen={() => setOpen(i)} />
+                  </div>
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
                     aria-label={`Open banner ${i + 1}`}
-                    className="block w-full text-left transition-transform duration-500 hover:-translate-y-1.5"
+                    className="hidden w-full text-left transition-transform duration-500 hover:-translate-y-1.5 md:block"
                   >
-                    <ProfileFrame banner={a} headshot={headshot} sizes="(min-width:768px) 600px, 92vw" />
+                    <ProfileFrame banner={a} headshot={headshot} sizes="600px" />
                   </button>
                 </li>
               ))}
             </ul>
           ) : (
-            <ul className={`grid gap-5 ${active === "headshots" ? "grid-cols-2 md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
+            <ul className={active === "headshots" ? "grid grid-cols-2 gap-5 md:grid-cols-3" : "columns-2 gap-3 sm:gap-5 lg:columns-3"}>
               {items.map((a, i) => (
-                <li key={a.src}>
+                <li key={a.src} className={active === "headshots" ? "" : "mb-3 break-inside-avoid sm:mb-5"}>
                   {active === "headshots" ? (
                     <button
                       type="button"
@@ -116,7 +125,7 @@ export function LiWorkTabs({
                       <Image src={a.src} alt="" fill sizes="(min-width:768px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     </button>
                   ) : (
-                    <GalleryCard asset={a} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" label={`Open ${tab.label} ${i + 1}`} onOpen={() => setOpen(i)} />
+                    <GalleryCard asset={a} label={`Open ${tab.label} ${i + 1}`} onOpen={() => setOpen(i)} />
                   )}
                 </li>
               ))}

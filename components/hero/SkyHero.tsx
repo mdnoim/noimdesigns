@@ -33,7 +33,7 @@ export function SkyHero({
 
           <div className="relative z-10 animate-[rise_0.8s_cubic-bezier(0.22,1,0.36,1)_both]">
             {sticker && (
-              <p className="mb-6 inline-block -rotate-2 rounded-full bg-yellow px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-navy shadow-soft sm:text-xs">
+              <p className="mb-5 inline-block max-w-full -rotate-2 text-balance rounded-full bg-yellow px-3 py-1 font-mono text-[9.5px] uppercase leading-snug tracking-[0.06em] text-navy shadow-soft sm:mb-6 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[0.14em]">
                 {sticker}
               </p>
             )}

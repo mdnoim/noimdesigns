@@ -44,7 +44,6 @@ export function LinkedInPage() {
           }
           items={heroItems}
           cloudsImage={clouds}
-          note={LI_HERO.note}
           arcLabel="LinkedIn designs"
         />
         <LiWork />

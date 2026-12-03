@@ -4,16 +4,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BUTTON_LABEL, PRICING_TABS } from "@/content/pricing";
 import { packageLink } from "@/content/site";
 import { PackageCard } from "./PackageCard";
+import { PackagePicker } from "./PackagePicker";
 
 export function PricingTabs() {
   const [active, setActive] = useState(PRICING_TABS[0].id);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const tab = PRICING_TABS.find((t) => t.id === active)!;
-  // Mobile shows one package at a time: default to the recommended one
-  const defaultPkg = (id: string) => Math.max(0, PRICING_TABS.find((t) => t.id === id)!.packages.findIndex((p) => p.recommended));
-  const [picked, setPicked] = useState<Record<string, number>>({});
-  const pkgIndex = picked[tab.id] ?? defaultPkg(tab.id);
-  const pkg = tab.packages[pkgIndex];
 
   // Service cards (PricingLink) ask for a tab to be opened
   useEffect(() => {
@@ -90,43 +86,12 @@ export function PricingTabs() {
         >
           {/* Mobile: compare all prices at a glance, then open one package */}
           <div className="md:hidden">
-            <p className="mb-3 text-center text-sm font-medium text-white/90">Tap a package to see what&apos;s included</p>
-            <div className="grid grid-cols-3 gap-2" role="group" aria-label={`${tab.label} packages`}>
-              {tab.packages.map((p, i) => {
-                const on = i === pkgIndex;
-                return (
-                  <button
-                    key={p.name}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => setPicked((m) => ({ ...m, [tab.id]: i }))}
-                    className={`relative flex min-h-[88px] flex-col items-center justify-center rounded-2xl px-1.5 py-3 text-center transition-all ${
-                      on ? "bg-yellow text-navy shadow-lift ring-2 ring-white" : "bg-white/15 text-white ring-1 ring-white/30"
-                    }`}
-                  >
-                    {p.recommended && (
-                      <span className={`absolute -top-2 rounded-full px-2 py-0.5 font-mono text-[9px] font-medium tracking-wider ${on ? "bg-navy text-white" : "bg-yellow text-navy"}`}>
-                        POPULAR
-                      </span>
-                    )}
-                    <span className="text-[12px] font-semibold leading-tight">{p.name}</span>
-                    <span className="mt-1 text-lg font-bold leading-none tracking-[-0.03em]">{p.price}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={pkg.name}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.2 }}
-                className="mt-6"
-              >
-                <PackageCard {...pkg} href={packageLink(pkg.name)} button={BUTTON_LABEL} />
-              </motion.div>
-            </AnimatePresence>
+            <PackagePicker
+              key={tab.id}
+              label={tab.label}
+              button={BUTTON_LABEL}
+              packages={tab.packages.map((p) => ({ ...p, href: packageLink(p.name) }))}
+            />
           </div>
 
           {/* Tablet & desktop: all packages side by side */}
