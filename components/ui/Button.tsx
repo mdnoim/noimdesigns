@@ -8,7 +8,7 @@ const styles: Record<Variant, string> = {
   blue: "bg-blue-ink text-white shadow-[0_10px_24px_-12px_rgb(0_112_204/0.9)] hover:bg-[#0064b8]",
   outline: "border-2 border-navy/15 bg-white text-navy hover:border-navy/40",
   dark: "bg-navy text-white hover:bg-[#13304f]",
-  white: "bg-white text-navy shadow-soft hover:shadow-lift",
+  white: "bg-white text-blue-ink shadow-soft hover:shadow-lift",
 };
 
 const arrowCircle: Record<Variant, string> = {

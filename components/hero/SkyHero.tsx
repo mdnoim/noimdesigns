@@ -57,11 +57,11 @@ export function SkyHero({
           </div>
           {note && <p className="mt-2 -rotate-2 font-hand text-2xl text-white lg:hidden">{note}</p>}
 
-          <p className="mt-6 rounded-full bg-blue-ink px-5 py-2 font-mono text-xs uppercase tracking-[0.16em] text-white backdrop-blur sm:text-[13px]">
+          <p className="mt-6 inline-flex max-w-full flex-wrap justify-center rounded-full bg-blue-ink px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-white backdrop-blur sm:px-5 sm:text-[13px] sm:tracking-[0.16em]">
             {PROOF_LINE.map((p, i) => (
               <span key={p}>
                 {i > 0 && <span className="mx-2 opacity-60" aria-hidden>·</span>}
-                {p}
+                <span className="whitespace-nowrap">{p}</span>
               </span>
             ))}
           </p>

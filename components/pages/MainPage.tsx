@@ -40,7 +40,7 @@ export function MainPage() {
           buttons={
             <>
               <Button href={BOOKING_URL} variant="yellow" arrow>{MAIN_HERO.primary}</Button>
-              <Button href="#work" variant="glass">{MAIN_HERO.secondary}</Button>
+              <Button href="#work" variant="white">{MAIN_HERO.secondary}</Button>
             </>
           }
           items={heroItems}

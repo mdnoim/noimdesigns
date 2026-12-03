@@ -39,7 +39,7 @@ export function LinkedInPage() {
           buttons={
             <>
               <Button href={LINKEDIN_URL} variant="yellow" arrow>{LI_HERO.primary}</Button>
-              <Button href="#work" variant="glass">{LI_HERO.secondary}</Button>
+              <Button href="#work" variant="white">{LI_HERO.secondary}</Button>
             </>
           }
           items={heroItems}

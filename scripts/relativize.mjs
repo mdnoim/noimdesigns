@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 const OUT = path.resolve(process.argv[2] ?? "out");
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-const folders = "hero|work|linkedin/|logos|about|testimonials";
+const folders = "hero|work|linkedin/|logos|about|testimonials|brand";
 for (const f of walk(OUT)) {
   const ext = path.extname(f);
   if (![".html", ".css", ".js", ".txt"].includes(ext)) continue;

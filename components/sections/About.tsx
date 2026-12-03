@@ -15,7 +15,7 @@ const archClouds: CloudDef[] = [
 
 function RotatingBadge({ text }: { text: string }) {
   return (
-    <div className="relative grid size-32 place-items-center rounded-full bg-white shadow-lift sm:size-36">
+    <div className="relative grid size-28 place-items-center overflow-hidden rounded-full bg-white shadow-lift sm:size-36">
       <svg viewBox="0 0 200 200" className="absolute inset-0 size-full animate-spin-slow" aria-hidden>
         <defs>
           <path id="badge-circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
@@ -30,21 +30,24 @@ function RotatingBadge({ text }: { text: string }) {
 }
 
 export function About() {
-  const hasPhoto = fileExists("about/noim.png");
+  const photo = ["about/noim.webp", "about/noim.png"].find(fileExists);
   return (
     <section id="about" aria-labelledby="about-title" className="mx-auto max-w-[1240px] px-4 py-20 sm:px-8 sm:py-28">
       <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal className="relative mx-auto w-full max-w-[440px]">
-          <Sky clouds={archClouds} className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-[18px] shadow-lift">
-            {hasPhoto && <Image
-              src="/about/noim.png"
-              alt="Noim, graphic designer"
-              fill
+          {photo ? (
+            <Image
+              src={"/" + photo}
+              alt="Md. Noim Uddin, graphic designer"
+              width={1020}
+              height={1039}
               sizes="(min-width:1024px) 440px, 90vw"
-              className="object-contain object-bottom"
-            />}
-          </Sky>
-          <div className="absolute right-0 top-6 sm:-right-8 sm:top-10">
+              className="h-auto w-full"
+            />
+          ) : (
+            <Sky clouds={archClouds} className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-[18px] shadow-lift" />
+          )}
+          <div className="absolute -right-1 -top-12 sm:-right-8 sm:-top-4">
             <RotatingBadge text={ABOUT.badgeText} />
           </div>
           <Sparkle className="absolute -left-4 top-1/3 text-blue" size={26} />

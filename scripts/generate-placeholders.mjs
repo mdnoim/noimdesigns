@@ -168,7 +168,7 @@ for (const [i, n] of logoNames.entries()) {
   if (await write(path.join(PUB, `logos/placeholder-${pad2(i + 1)}.png`), svg, "png")) count++;
 }
 
-/* About photo: none generated. Add your own cutout PNG at public/about/noim.png */
+/* About photo: none generated. Add your own cutout at public/about/noim.webp (or noim.png) */
 fs.mkdirSync(path.join(PUB, "testimonials"), { recursive: true });
 if (!fs.existsSync(path.join(PUB, "testimonials/.gitkeep"))) fs.writeFileSync(path.join(PUB, "testimonials/.gitkeep"), "");
 

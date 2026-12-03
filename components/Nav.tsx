@@ -60,17 +60,24 @@ export function Nav({
         }`}
       >
         <div className="flex items-center gap-4">
-          <a href="/" className="text-2xl font-bold tracking-[-0.04em]" aria-label="Noim, home">
-            Noim<span className={solid ? "text-blue" : "text-yellow"}>.</span>
+          <a href="/" className="relative block h-10 w-[197px] shrink-0 sm:h-11 sm:w-[216px]" aria-label="Md. Noim Uddin, home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/logo-light.png" alt="" width={472} height={96} className={`absolute inset-0 size-full transition-opacity duration-500 ${solid ? "opacity-0" : "opacity-100"}`} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/logo-dark.png" alt="" width={472} height={96} className={`absolute inset-0 size-full transition-opacity duration-500 ${solid ? "opacity-100" : "opacity-0"}`} />
           </a>
           {backLink && (
             <a
               href={backLink.href}
-              className={`hidden rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors sm:inline-block ${
+              aria-label={backLink.label.replace(/^←\s*/, "")}
+              title={backLink.label.replace(/^←\s*/, "")}
+              className={`hidden whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors sm:inline-block ${
                 solid ? "bg-mist text-navy hover:bg-line" : "bg-white/15 text-white hover:bg-white/25"
               }`}
             >
-              {backLink.label}
+              {/* Between lg and xl the bar is tight, so only the arrow shows there */}
+              <span className="hidden lg:inline xl:hidden" aria-hidden>←</span>
+              <span className="lg:hidden xl:inline" aria-hidden>{backLink.label}</span>
             </a>
           )}
         </div>
@@ -80,11 +87,11 @@ export function Nav({
             <a
               key={l.href}
               href={l.href}
-              className="group relative px-3 py-2 font-mono text-[12px] uppercase tracking-[0.12em]"
+              className="group relative whitespace-nowrap px-2 py-2 font-mono text-[12px] uppercase tracking-[0.08em] xl:px-3 xl:tracking-[0.12em]"
             >
               {l.label}
               <span
-                className={`absolute inset-x-3 bottom-1 h-[2px] origin-left rounded-full transition-transform duration-300 ${
+                className={`absolute inset-x-2 bottom-1 xl:inset-x-3 h-[2px] origin-left rounded-full transition-transform duration-300 ${
                   solid ? "bg-blue" : "bg-yellow"
                 } ${active === l.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
               />
@@ -93,7 +100,7 @@ export function Nav({
           {pill && (
             <a
               href={pill.href}
-              className="ml-2 rounded-full bg-yellow px-4 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-navy transition-transform hover:-translate-y-0.5"
+              className="ml-2 whitespace-nowrap rounded-full bg-yellow px-4 py-1.5 font-mono text-[12px] uppercase tracking-[0.08em] xl:tracking-[0.12em] text-navy transition-transform hover:-translate-y-0.5"
             >
               {pill.label}
             </a>
@@ -104,7 +111,7 @@ export function Nav({
           <a
             href={cta.href}
             {...ext(cta.href)}
-            className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:inline-block ${
+            className={`hidden whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:inline-block ${
               solid ? "bg-navy text-white" : "bg-white text-navy"
             }`}
           >
