@@ -7,7 +7,6 @@
 import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 
 const PUB = path.join(process.cwd(), "public");
 const BLUE = "#008cff";
@@ -108,26 +107,6 @@ for (const [folder, name, sz, n] of cats) {
   for (let i = 1; i <= n; i++) {
     const [w, h] = sz[i % sz.length];
     await make(`work/${folder}/placeholder-${pad2(i)}.jpg`, { w, h, title: name, sub: `/work/${folder}`, i });
-  }
-}
-
-/* Reels: poster + short mp4 */
-for (let i = 1; i <= 4; i++) {
-  const poster = path.join(PUB, `work/reels-motion/placeholder-${pad2(i)}.jpg`);
-  const isNew = await write(poster, cardSvg({ w: 720, h: 1280, title: "Reel " + pad2(i), sub: "Reels & Motion", i }));
-  if (isNew) count++;
-  const mp4 = poster.replace(/\.jpg$/, ".mp4");
-  if (!fs.existsSync(mp4)) {
-    try {
-      execFileSync("ffmpeg", [
-        "-y", "-loglevel", "error", "-loop", "1", "-i", poster, "-t", "4",
-        "-vf", "scale=540:960,zoompan=z='min(zoom+0.0015,1.15)':d=100:s=540x960:fps=25",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", mp4,
-      ]);
-      count++;
-    } catch {
-      console.warn("ffmpeg not available: skipped", mp4);
-    }
   }
 }
 
