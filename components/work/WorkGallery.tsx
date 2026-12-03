@@ -105,10 +105,10 @@ export function WorkGallery({ categories }: { categories: GalleryCategory[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="columns-1 gap-5 sm:columns-2 lg:columns-3"
+            className="columns-2 gap-3 lg:columns-3 sm:gap-5"
           >
             {shown.map((a, i) => (
-              <li key={a.src} className="mb-5 break-inside-avoid">
+              <li key={a.src} className="mb-3 break-inside-avoid sm:mb-5">
                 <GalleryCard
                   asset={a}
                   tag={tagFor(a)}

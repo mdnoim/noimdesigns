@@ -116,7 +116,7 @@ export function LiWorkTabs({
                       <Image src={a.src} alt="" fill sizes="(min-width:768px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     </button>
                   ) : (
-                    <GalleryCard asset={a} label={`Open ${tab.label} ${i + 1}`} onOpen={() => setOpen(i)} />
+                    <GalleryCard asset={a} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" label={`Open ${tab.label} ${i + 1}`} onOpen={() => setOpen(i)} />
                   )}
                 </li>
               ))}

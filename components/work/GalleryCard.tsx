@@ -9,7 +9,7 @@ export function GalleryCard({
   tag,
   onOpen,
   label,
-  sizes = "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw",
+  sizes = "(min-width:1024px) 33vw, 50vw",
 }: {
   asset: Asset;
   tag?: string;
@@ -22,7 +22,7 @@ export function GalleryCard({
       type="button"
       onClick={onOpen}
       aria-label={label}
-      className="group relative block w-full overflow-hidden rounded-[22px] bg-mist text-left shadow-soft ring-1 ring-navy/5 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-lift"
+      className="group relative block w-full overflow-hidden rounded-[14px] bg-mist text-left shadow-soft ring-1 ring-navy/5 sm:rounded-[22px] transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-lift"
     >
       {asset.kind === "video" ? (
         <VideoThumb asset={asset} className="block h-auto w-full" />
@@ -37,13 +37,13 @@ export function GalleryCard({
         />
       )}
       {tag && (
-        <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-navy shadow-sm">
+        <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-white/95 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wide text-navy shadow-sm sm:bottom-3 sm:left-3 sm:px-3 sm:py-1 sm:text-[11px] sm:tracking-wider">
           {tag}
         </span>
       )}
       {asset.kind === "video" && (
-        <span className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-yellow text-navy">
-          <Play className="size-4" />
+        <span className="absolute bottom-2 right-2 grid size-8 place-items-center sm:bottom-3 sm:right-3 sm:size-10 rounded-full bg-yellow text-navy">
+          <Play className="size-3.5 sm:size-4" />
         </span>
       )}
     </button>
