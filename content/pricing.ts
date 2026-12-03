@@ -21,17 +21,18 @@ export const PRICING_TABS: PricingTab[] = [
         features: [
           "One custom design",
           "Consistent with your branding",
-          "3 revision rounds",
+          "2 revision rounds",
           "PNG & JPEG files for upload",
           "1 day delivery",
         ],
       },
       {
         name: "Monthly Design",
-        price: "$250",
+        price: "$290",
         recommended: true,
         features: [
           "15 custom designs per month",
+          "Content included: post ideas & captions",
           "Consistent with your brand style",
           "Multiple sizes/platform adaptations if needed",
           "Up to 3 revisions per design",
@@ -41,7 +42,7 @@ export const PRICING_TABS: PricingTab[] = [
       },
       {
         name: "Carousel",
-        price: "$80",
+        price: "$100",
         features: [
           "Up to 6 slides",
           "Custom design",
