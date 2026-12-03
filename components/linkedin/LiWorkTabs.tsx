@@ -93,20 +93,16 @@ export function LiWorkTabs({
           ) : items.length === 0 ? (
             <EmptyFolder folder={`linkedin/${tab.folder}`} />
           ) : active === "banners" ? (
-            <ul className="grid gap-3 md:grid-cols-2 md:gap-6">
+            <ul className="grid grid-cols-2 gap-3 md:gap-6">
               {items.map((a, i) => (
                 <li key={a.src}>
-                  {/* Phones: just the banner strip, so the list stays short */}
-                  <div className="md:hidden">
-                    <GalleryCard asset={a} sizes="100vw" label={`Open banner ${i + 1}`} onOpen={() => setOpen(i)} />
-                  </div>
                   <button
                     type="button"
                     onClick={() => setOpen(i)}
                     aria-label={`Open banner ${i + 1}`}
-                    className="hidden w-full text-left transition-transform duration-500 hover:-translate-y-1.5 md:block"
+                    className="block w-full text-left transition-transform duration-500 hover:-translate-y-1.5"
                   >
-                    <ProfileFrame banner={a} headshot={headshot} sizes="600px" />
+                    <ProfileFrame banner={a} headshot={headshot} sizes="(min-width:768px) 600px, 50vw" className="max-md:rounded-[14px]" />
                   </button>
                 </li>
               ))}

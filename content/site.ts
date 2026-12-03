@@ -122,7 +122,7 @@ export const LOGOS_LABEL = "Trusted by restaurants, real estate and growing bran
 
 export const LINKEDIN_TEASER = {
   tag: "LINKEDIN BRANDING",
-  profileName: "Md. Noim Uddin",
+  profileName: "Mohd Noim Uddin",
   profileHeadline: "Lead Creative Designer | Social Media, Menu & LinkedIn Branding",
   heading: "Get your profile seen on LinkedIn.",
   text: "Banner, headshot, Featured section, headline and About, all designed together so your profile tells one clear story.",

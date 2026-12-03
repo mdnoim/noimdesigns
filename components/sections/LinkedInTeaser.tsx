@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { listAssets } from "@/lib/assets";
 import { LINKEDIN_TEASER } from "@/content/site";
 import { ProfileFrame } from "../ProfileFrame";
@@ -5,8 +6,10 @@ import { Button } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 
 export function LinkedInTeaser() {
-  // Noim's own profile (public/linkedin/profile/banner.* + headshot.*); falls back to the gallery folders
+  // Noim's own profile: a screenshot (public/linkedin/profile/screenshot.*) wins; otherwise banner.* + headshot.*
+  // in a mock profile frame, falling back to the gallery folders
   const profile = listAssets("linkedin/profile");
+  const shot = profile.find((a) => a.name === "screenshot");
   const banner = profile.find((a) => a.name === "banner") ?? listAssets("linkedin/banners")[0];
   const headshot = profile.find((a) => a.name === "headshot") ?? listAssets("linkedin/headshots")[0];
   return (
@@ -21,12 +24,25 @@ export function LinkedInTeaser() {
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[500px]">
-          <ProfileFrame
-            banner={banner}
-            headshot={headshot}
-            name={LINKEDIN_TEASER.profileName}
-            headline={LINKEDIN_TEASER.profileHeadline}
-            className="rotate-[-3deg] transition-transform duration-700 hover:rotate-0" />
+          {shot ? (
+            <div className="rotate-[-3deg] overflow-hidden rounded-[20px] bg-white shadow-lift ring-1 ring-navy/5 transition-transform duration-700 hover:rotate-0">
+              <Image
+                src={shot.src}
+                alt={`${LINKEDIN_TEASER.profileName}'s LinkedIn profile`}
+                width={shot.width}
+                height={shot.height}
+                sizes="(min-width:1024px) 500px, 92vw"
+                className="block h-auto w-full"
+              />
+            </div>
+          ) : (
+            <ProfileFrame
+              banner={banner}
+              headshot={headshot}
+              name={LINKEDIN_TEASER.profileName}
+              headline={LINKEDIN_TEASER.profileHeadline}
+              className="rotate-[-3deg] transition-transform duration-700 hover:rotate-0" />
+          )}
         </div>
       </Reveal>
     </section>

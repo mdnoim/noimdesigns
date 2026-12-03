@@ -24,7 +24,7 @@ export function ProfileFrame({
         {banner && <Image src={banner.src} alt="" fill sizes={sizes} className="object-cover" />}
       </div>
       <div className="relative px-[5%] pb-[5%]">
-        <div className="relative -mt-[11%] aspect-square w-[24%] overflow-hidden rounded-full bg-line ring-4 ring-white">
+        <div className="relative -mt-[11%] aspect-square w-[24%] overflow-hidden rounded-full bg-line ring-2 ring-white sm:ring-4">
           {headshot ? (
             <Image src={headshot.src} alt="" fill sizes="140px" className="object-cover" />
           ) : (
@@ -41,10 +41,10 @@ export function ProfileFrame({
             <div className="mt-3 h-2.5 w-3/5 rounded-full bg-line" aria-hidden />
           </div>
         ) : (
-          <div className="mt-3 space-y-2" aria-hidden>
-            <div className="h-3 w-2/5 rounded-full bg-[#d5dde7]" />
-            <div className="h-2.5 w-4/5 rounded-full bg-line" />
-            <div className="h-2.5 w-3/5 rounded-full bg-line" />
+          <div className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2" aria-hidden>
+            <div className="h-2 w-2/5 rounded-full bg-[#d5dde7] sm:h-3" />
+            <div className="h-1.5 w-4/5 rounded-full bg-line sm:h-2.5" />
+            <div className="h-1.5 w-3/5 rounded-full bg-line sm:h-2.5" />
           </div>
         )}
       </div>
