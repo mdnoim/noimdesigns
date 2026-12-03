@@ -43,14 +43,14 @@ export const LI_PACKAGES = {
     {
       name: "LinkedIn Starter",
       price: "$50",
-      features: ["1 LinkedIn banner", "Profile headshot", "Unlimited revisions", "PNG & JPEG files", "2 days delivery"],
+      features: ["1 LinkedIn banner", "Profile headshot", "5 revision rounds", "PNG & JPEG files", "2 days delivery"],
     },
     {
       name: "LinkedIn Brand Upgrade",
       price: "$100",
       recommended: true,
       badge: "BEST SELLING",
-      features: ["1 LinkedIn banner", "Profile headshot", "2 Featured section designs", "Unlimited revisions", "PNG & JPEG files", "30 hours delivery"],
+      features: ["1 LinkedIn banner", "Profile headshot", "2 Featured section designs", "5 revision rounds", "PNG & JPEG files", "30 hours delivery"],
     },
     {
       name: "Complete LinkedIn Revamp",
@@ -63,7 +63,7 @@ export const LI_PACKAGES = {
         "3 Featured section designs",
         "Headline + About section rewrite",
         "Profile positioning & visual direction",
-        "Unlimited revisions",
+        "5 revision rounds",
         "PNG & JPEG files",
         "48 hours delivery",
       ],

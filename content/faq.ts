@@ -21,7 +21,7 @@ export const LINKEDIN_FAQ: FaqItem[] = [
   { q: "Do I need a professional photo?", a: "No. Send me your best photo and I'll turn it into a clean profile headshot." },
   { q: "Will you post for me?", a: "No. I design, you post." },
   { q: "How long does it take?", a: "2–3 days for most packages." },
-  { q: "How many revisions?", a: "Unlimited, until it feels like you." },
+  { q: "How many revisions?", a: "5 revision rounds on every package." },
   { q: "How do I pay?", a: PAYMENT_METHODS },
   { q: "How do we start?", a: 'DM me "PROFILE" on LinkedIn.' },
 ];
