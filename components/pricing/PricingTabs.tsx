@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BUTTON_LABEL, PRICING_TABS } from "@/content/pricing";
 import { packageLink } from "@/content/site";
@@ -9,6 +9,27 @@ export function PricingTabs() {
   const [active, setActive] = useState(PRICING_TABS[0].id);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const tab = PRICING_TABS.find((t) => t.id === active)!;
+
+  // Service cards (PricingLink) ask for a tab to be opened
+  useEffect(() => {
+    const onSelect = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      const i = PRICING_TABS.findIndex((t) => t.id === id);
+      if (i < 0) return;
+      setActive(id);
+      // Centre the tab inside the (mobile) scrollable tab bar only; scrollIntoView would also
+      // shift the overflow-hidden pricing panel.
+      const btn = refs.current[i];
+      const bar = btn?.closest(".overflow-x-auto");
+      if (btn && bar) {
+        const b = btn.getBoundingClientRect();
+        const s = bar.getBoundingClientRect();
+        bar.scrollLeft += b.left + b.width / 2 - (s.left + s.width / 2);
+      }
+    };
+    window.addEventListener("pricing:select", onSelect);
+    return () => window.removeEventListener("pricing:select", onSelect);
+  }, []);
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;

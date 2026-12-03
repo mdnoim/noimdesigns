@@ -119,7 +119,7 @@ export const LOGOS_LABEL = "Trusted by restaurants, real estate and growing bran
 
 export const LINKEDIN_TEASER = {
   tag: "LINKEDIN BRANDING",
-  heading: "Get seen on LinkedIn too.",
+  heading: "Get your profile seen on LinkedIn.",
   text: "Banner, headshot, Featured section, headline and About, all designed together so your profile tells one clear story.",
   button: "See LinkedIn packages →",
 };

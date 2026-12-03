@@ -19,6 +19,13 @@ export const Plus = (p: P) => (
 export const Play = (p: P) => (
   <svg {...base} {...p}><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" /></svg>
 );
+/** Pointing hand / "click" cursor */
+export const Click = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M9 11.5V5.2a1.7 1.7 0 0 1 3.4 0v5.3m0-.8a1.7 1.7 0 0 1 3.4 0v1m0-.2a1.7 1.7 0 0 1 3.2.8v3.4a6 6 0 0 1-6 6h-.9a6 6 0 0 1-4.6-2.2L4.4 15a1.7 1.7 0 0 1 2.5-2.3L9 14.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M4.5 4.5 3 3M8 2.2V1M2.2 8H1" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+  </svg>
+);
 export const Menu = (p: P) => (
   <svg {...base} {...p}><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
 );

@@ -58,8 +58,8 @@ export function LinkedInPage() {
           subline={LI_CTA.subline}
           buttons={
             <>
-              <Button href={LINKEDIN_URL} variant="blue" icon={<LinkedIn />}>{LI_CTA.primary}</Button>
-              <Button href={WHATSAPP_URL} variant="outline" icon={<WhatsApp />}>{LI_CTA.secondary}</Button>
+              <Button href={LINKEDIN_URL} variant="yellow" icon={<LinkedIn />}>{LI_CTA.primary}</Button>
+              <Button href={WHATSAPP_URL} variant="white" icon={<WhatsApp />}>{LI_CTA.secondary}</Button>
             </>
           }
         />

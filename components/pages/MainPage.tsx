@@ -59,8 +59,8 @@ export function MainPage() {
           subline={MAIN_CTA.subline}
           buttons={
             <>
-              <Button href={WHATSAPP_URL} variant="blue" icon={<WhatsApp />}>WhatsApp</Button>
-              <Button href={LINKEDIN_URL} variant="outline" icon={<LinkedIn />}>LinkedIn</Button>
+              <Button href={WHATSAPP_URL} variant="yellow" icon={<WhatsApp />}>WhatsApp</Button>
+              <Button href={LINKEDIN_URL} variant="white" icon={<LinkedIn />}>LinkedIn</Button>
             </>
           }
         />

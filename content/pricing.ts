@@ -138,4 +138,47 @@ export const PRICING_TABS: PricingTab[] = [
       },
     ],
   },
+  {
+    id: "web",
+    label: "Website Design",
+    packages: [
+      {
+        name: "Landing Page",
+        price: "$500",
+        features: [
+          "1-page website, custom design + development",
+          "Mobile responsive",
+          "Contact form + WhatsApp button",
+          "Basic SEO, domain & hosting setup",
+          "2 revision rounds",
+          "5–7 days delivery",
+        ],
+      },
+      {
+        name: "Business Website",
+        price: "$900",
+        recommended: true,
+        features: [
+          "Up to 5 pages, custom design + development",
+          "Easy content editing (CMS)",
+          "Contact form, Google Maps, social links",
+          "Basic SEO + speed optimization",
+          "3 revision rounds",
+          "10–14 days delivery",
+        ],
+      },
+      {
+        name: "Custom Full-Stack Website",
+        price: "$1,800+",
+        features: [
+          "Up to 10 pages, front end + back end",
+          "Admin dashboard & database",
+          "Booking / online ordering / e-commerce",
+          "Payment & email integrations",
+          "SEO setup + 1 month support",
+          "3–4 weeks delivery",
+        ],
+      },
+    ],
+  },
 ];

@@ -112,7 +112,7 @@ export function Nav({
             href={cta.href}
             {...ext(cta.href)}
             className={`hidden whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 sm:inline-block ${
-              solid ? "bg-navy text-white" : "bg-white text-navy"
+              solid ? "bg-blue-ink text-white hover:bg-[#0064b8]" : "bg-white text-navy"
             }`}
           >
             {cta.label}
@@ -164,7 +164,7 @@ export function Nav({
                   {backLink.label}
                 </a>
               )}
-              <a href={cta.href} {...ext(cta.href)} className="rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white">
+              <a href={cta.href} {...ext(cta.href)} className="rounded-full bg-blue-ink px-5 py-3 text-sm font-semibold text-white">
                 {cta.label}
               </a>
             </div>
