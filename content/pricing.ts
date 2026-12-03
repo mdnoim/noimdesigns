@@ -132,7 +132,7 @@ export const PRICING_TABS: PricingTab[] = [
         features: [
           "Custom design",
           "Print-ready setup",
-          "Unlimited revisions",
+          "5 revision rounds",
           "Editable file, PDF, PNG & JPEG files",
           "2 days delivery",
         ],
