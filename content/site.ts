@@ -143,13 +143,11 @@ export const META = {
   /** browser tab title on every page */
   tabTitle: "Noim Designs",
   main: {
-    title: "Noim | Graphic Designer for Social Media, Menus & Brochures",
-    description:
-      "Social media, menu, flyer and brochure design for restaurants, real estate brands and growing businesses.",
+    title: "Noim Designs",
+    description: "Social media, menu, flyer and website design for growing brands.",
   },
   linkedin: {
-    title: "Noim | LinkedIn Profile Branding",
-    description:
-      "LinkedIn banners, headshots, Featured sections, headline and About, designed together.",
+    title: "Noim Designs | LinkedIn Branding",
+    description: "LinkedIn banner, headshot and profile design.",
   },
 };

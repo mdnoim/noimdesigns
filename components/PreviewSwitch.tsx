@@ -27,7 +27,7 @@ export function PreviewSwitch({ main, linkedin }: { main: React.ReactNode; linke
   }, []);
 
   useEffect(() => {
-    document.title = page === "linkedin" ? META.linkedin.title : META.main.title;
+    document.title = META.tabTitle;
   }, [page]);
 
   return <div key={page}>{page === "linkedin" ? linkedin : main}</div>;
